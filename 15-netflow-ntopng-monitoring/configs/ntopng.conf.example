@@ -1,0 +1,14 @@
+# /etc/ntopng/ntopng.conf  - the 4 lines this setup needs (other shipped lines can stay).
+# Syntax rule (ntop docs): one option per line, key=value, '=' is mandatory.
+#
+#  -w = HTTP port   (docs: "[--http-port | -w] <[addr:]port> ... Set to 0 to disable http server")
+#  -W = HTTPS port  (docs: "[--https-port | -W] ... See also -w above. Default: 3001")  -> 0 = HTTPS off
+#  -i = interface   (docs: "you can specify -i multiple times ... to create multiple interfaces")
+#
+# DELETE the shipped -w=... and -W=3001 lines - do not leave duplicates.
+-w=5000
+-W=0
+-i=ens4
+-i=any
+# ens4 = GCP   |   ens5 = AWS   |   eth0 = Azure      (check with:  ip -br a)
+# then:  sudo systemctl restart ntopng      -> browse  http://<EXTERNAL_IP>:5000

@@ -1,0 +1,43 @@
+# macOS
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+~$*
+
+# Editors and IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*.dSYM/
+
+# Build and runtime junk
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+a.out
+*.o
+*.class
+*.tmp
+
+# Secrets, keys, certificates, cracking material
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.cer
+*.crt
+*.kdbx
+secrets/
+*wordlist*
+*psk*.txt
+
+# Packet captures: not committed by default. Only small, sanitised captures
+# placed under a captures/ folder are allowed back in (see root README, Ethics & scope).
+*.pcap
+*.pcapng
+!**/captures/*.pcap

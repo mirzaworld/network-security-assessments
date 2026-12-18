@@ -1,0 +1,18 @@
+# Suricata local rules: lab sensor on IPFire 2.29 (Suricata 8.0.7).
+# State after Part 5 of the lab: 1000003, 1000007 and 1000008 commented out (test rules);
+# 1000010 removed (raw-buffer variant); the drop variant of 1000006 was tested and removed.
+# Sanitised for publication: lab tag shortened; test-target domains and one destination address replaced
+# with example.com / TEST-NET-3 placeholders. Rule logic, SIDs and classtypes are unchanged.
+alert icmp any any -> any any (msg:"LAB - ICMP echo with lab marker"; itype:8; content:"LAB001"; classtype:misc-activity; sid:1000001; rev:1;)
+alert dns any any -> any any (msg:"LAB - DNS query for a host-b.example.com name"; dns.query; dotprefix; content:".host-b.example.com"; nocase; endswith; classtype:policy-violation; sid:1000002; rev:1;)
+# alert http any any -> any any (msg:"LAB - HTTP request to host-a.example.com"; flow:established,to_server; http.host; dotprefix; content:".host-a.example.com"; endswith; classtype:policy-violation; sid:1000003; rev:1;)
+alert http any any -> any any (msg:"LAB - Scanner User-Agent sqlmap"; flow:established,to_server; http.user_agent; content:"sqlmap"; nocase; classtype:web-application-attack; sid:1000004; rev:1;)
+alert http any any -> any any (msg:"LAB - Scanner User-Agent Nikto"; flow:established,to_server; http.user_agent; content:"nikto"; nocase; classtype:web-application-attack; sid:1000005; rev:1;)
+alert http any any -> any any (msg:"LAB - SQL injection UNION SELECT in URI"; flow:established,to_server; http.uri; content:"union"; nocase; content:"select"; nocase; distance:0; classtype:web-application-attack; sid:1000006; rev:1;)
+# alert http any any -> any any (msg:"LAB - TEST http.uri has a space between -1 and union"; flow:established,to_server; http.uri; content:"-1 union"; nocase; classtype:misc-activity; sid:1000007; rev:1;)
+# alert http any any -> any any (msg:"LAB - TEST http.uri still has a plus between -1 and union"; flow:established,to_server; http.uri; content:"-1+union"; nocase; classtype:misc-activity; sid:1000008; rev:1;)
+alert http any any -> any any (msg:"LAB - Path traversal to /etc/passwd in URI"; flow:established,to_server; http.uri; content:"../"; content:"/etc/passwd"; distance:0; classtype:web-application-attack; sid:1000009; rev:1;)
+alert http any any -> any any (msg:"LAB - XSS script tag in POST body"; flow:established,to_server; http.method; content:"POST"; http.request_body; content:"<script"; nocase; classtype:web-application-attack; sid:1000011; rev:1;)
+alert http any any -> any any (msg:"LAB - Login brute force to /userinfo.php"; flow:established,to_server; http.method; content:"POST"; http.uri; content:"/userinfo.php"; detection_filter:track by_src, count 10, seconds 60; classtype:attempted-user; sid:1000012; rev:1;)
+alert tls any any -> any any (msg:"LAB - HTTPS connection to www.host-c.example.com"; flow:established,to_server; tls.sni; content:"www.host-c.example.com"; nocase; startswith; endswith; classtype:policy-violation; sid:1000013; rev:1;)
+alert tcp any any -> 203.0.113.50 any (msg:"LAB - Outbound SYN scan to 203.0.113.50"; flags:S,12; threshold:type both, track by_src, count 21, seconds 10; classtype:attempted-recon; sid:1000014; rev:1;)

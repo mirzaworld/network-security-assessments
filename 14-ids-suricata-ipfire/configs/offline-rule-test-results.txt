@@ -1,0 +1,86 @@
+Offline replay with Suricata version 8.0.8 (IPFire master ships 8.0.8), synthetic pcaps, one per command in the lab
+Rule file load test: 14 rules successfully loaded, 0 rules failed, 0 rules skipped (suricata -T)
+
+Format: test name, then SID x number of alerts ('-' = no alert)
+e1                                 1000003 x1  1000006 x1  
+e2                                 1000003 x1  1000006 x1  1000007 x1  
+e3                                 1000003 x1  
+e4                                 1000003 x1  
+e5                                 1000003 x1  
+p3_ping_nomarker                   -
+p3_ping_trigger                    1000001 x3  
+t1_control_dns_example             -
+t1_extra_dns_apex                  1000002 x1  
+t1_extra_dns_lookalike             -
+t1_extra_dns_uppercase             1000002 x1  
+t1_trigger_dns_host-b-app             1000002 x1  
+t2_control_curl_site-c          -
+t2_trigger_curl_host-b-app            1000003 x1  
+t3_control_curl                    1000003 x1  
+t3_trigger_nikto                   1000003 x1  1000005 x1  
+t3_trigger_sqlmap                  1000003 x1  1000004 x1  
+t4_control                         1000003 x1  
+t4_trigger_A_pct20                 1000003 x1  1000006 x1  1000007 x1  
+t4_trigger_B_plus                  1000003 x1  1000006 x1  1000008 x1  
+t5_control                         1000003 x1  
+t5_trigger_A_plain                 1000003 x1  1000009 x1  1000010 x1  
+t5_trigger_B_encoded               1000003 x1  1000009 x1  
+t6_control                         1000003 x1  
+t6_trigger_xss                     1000003 x1  1000011 x1  
+t7_single_login_only               1000003 x1  
+t7_trigger_15_then_control         1000003 x16  1000012 x5  
+t8_control_tls_control-site        -
+t8_trigger_tls_site-c           1000013 x1  
+t9_control_nc                      -
+t9_trigger_synscan                 1000014 x1  
+Variant (itype:8 removed):
+p3_ping_trigger                    1000001 x6  
+Drop-mode copy:
+e1                                 1000015 x1  
+e2                                 1000015 x1  
+t4_control                         -
+t4_trigger_A_pct20                 1000015 x1  
+t4_trigger_B_plus                  1000015 x1  
+
+=== Rerun 2026-12-12 with host-a.example.com URLs ===
+Load test:
+1 rule files processed. 14 rules successfully loaded, 0 rules failed, 0 rules skipped
+e1                                 1000003 x1  1000006 x1  
+e2                                 1000003 x1  1000006 x1  1000007 x1  
+e3                                 1000003 x1  
+e4                                 1000003 x1  
+e5                                 1000003 x1  
+p3_ping_nomarker                   -
+p3_ping_trigger                    1000001 x3  
+t1_control_dns_example             -
+t1_extra_dns_apex                  1000002 x1  
+t1_extra_dns_lookalike             -
+t1_extra_dns_uppercase             1000002 x1  
+t1_trigger_dns_host-b-app             1000002 x1  
+t2_control_curl_site-c          -
+t2_extra_host-a_port              1000003 x1  
+t2_extra_lookalike                 -
+t2_extra_upper                     1000003 x1  
+t2_extra_www_host-a               1000003 x1  
+t2_trigger_curl_host-a            1000003 x1  
+t3_control_curl                    1000003 x1  
+t3_trigger_nikto                   1000003 x1  1000005 x1  
+t3_trigger_sqlmap                  1000003 x1  1000004 x1  
+t4_control                         1000003 x1  
+t4_trigger_A_pct20                 1000003 x1  1000006 x1  1000007 x1  
+t4_trigger_B_plus                  1000003 x1  1000006 x1  1000008 x1  
+t5_control                         1000003 x1  
+t5_trigger_A_plain                 1000003 x1  1000009 x1  1000010 x1  
+t5_trigger_B_encoded               1000003 x1  1000009 x1  
+t6_control                         1000003 x1  
+t6_trigger_xss                     1000003 x1  1000011 x1  
+t7_extra_userinfo_query            1000003 x1  
+t7_single_login_only               1000003 x1  
+t7_trigger_15_then_control         1000003 x16  1000012 x5  
+t8_control_tls_control-site        -
+t8_trigger_tls_site-c           1000013 x1  
+t9_control_nc                      -
+t9_trigger_synscan                 1000014 x1  
+Drop rule 1000015 on Trigger A / control:
+t4_control                         -
+t4_trigger_A_pct20                 1000015 x1  
