@@ -38,7 +38,7 @@ Show that each signature fires on its trigger and stays silent on a control, and
 4. **TLS exposes the hostname only.** The SNI is visible; path, headers and body are not, so one article on a site cannot be matched.
 5. **Alerts carry the pre-NAT source.** Alerts named the internal GREEN host, so per-host thresholds work.
 
-**Evasion testing (Part 5)**
+**Evasion testing**
 - E1, mixed case with an inline SQL comment: detected (`nocase` and `distance` tolerate both).
 - E2, percent-encoded keyword: detected after normalisation.
 - E3, same keywords in the POST body: missed, because the rule inspects only the URI.
@@ -81,7 +81,7 @@ Suricata rule authoring, IPS deployment on IPFire, detection validation (trigger
 
 ## Artifacts
 - `README.md`: this write-up.
-- `configs/local.rules`: the final Part 5 ruleset (three test rules commented out, as in the lab). Domains and one destination address are placeholders; logic, SIDs and classtypes are unchanged.
+- `configs/local.rules`: the final ruleset after evasion testing (three test rules commented out). Domains and one destination address are placeholders; logic, SIDs and classtypes are unchanged.
 - `configs/offline-rule-test-results.txt`: outcomes of the offline replay, including the 12 December rerun.
 - `assets/`: IPS status and system-log rule-load screens, cropped to the browser window.
 - Not shipped: 31 of 33 report screenshots (third-party addresses in alert lines, the client username, an SSH host fingerprint, or test values). Trigger commands are described, not reproduced. The shipped `configs/local.rules` keep the detection logic and SIDs; its match strings are signature content, and the two SQL-injection evasion variants (`-1 union`, `-1+union`) are the only attack-specific fragments, flagged for owner review.

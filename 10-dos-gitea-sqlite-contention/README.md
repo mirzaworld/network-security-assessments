@@ -1,7 +1,7 @@
 # Local Denial of Service Through SQLite Write-Lock Contention (Self-Hosted Gitea)
 > A local process holding a write transaction on a self-hosted Gitea database denied normal write operations and some authenticated pages for about 20 seconds per request, while the homepage stayed up. The report documents the failure mode, the limits of the evidence, and the monitoring that would have caught it.
 
-> **Recognition:** ranked third by the instructor among the denial-of-service studies of a graduate network security cohort (December 2026).
+> **Recognition:** ranked third among the denial-of-service studies submitted by a graduate cybersecurity cohort (December 2026).
 
 | | |
 |---|---|
