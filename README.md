@@ -17,8 +17,8 @@ Fifteen lab write-ups that show how each attack looked from the defender's side:
 | 02 | [Baseline traffic triage: DNS, TLS and HTTP](02-wireshark-dns-traffic-analysis/) | Traffic baselining, egress monitoring | Wireshark display filters | T1071.004 / SI-4, SC-7, SC-8 |
 | 03 | [Passive reconnaissance with SpiderFoot](03-spiderfoot-passive-recon/) | External footprint, attack-surface management | SpiderFoot, certificate transparency | T1596, T1590 / CM-8, RA-5 |
 | 04 | [Internet exposure study: passive Shodan and Censys](04-org-b-shodan-exposure-study/) | Exposure management (aggregate only) | Shodan, Censys | T1596.005, T1190 / RA-5, CM-8, SI-2 |
-| 05 | [Real-world reconnaissance Part I: passive OSINT](05-passive-osint-footprinting/) | Scope definition, domain enumeration | Amass, Assetfinder, SpiderFoot | T1590, T1593 / CM-8, RA-5, SC-7 |
-| 06 | [Real-world reconnaissance Part II: exposure assessment](06-external-exposure-assessment/) | Executive risk communication | Gitleaks, RDAP, Wayback Machine | T1589.001, T1552.001 / IA-5, RA-5, AC-22 |
+| 05 | [Passive OSINT reconnaissance and scoping](05-passive-osint-footprinting/) | Scope definition, domain enumeration | Amass, Assetfinder, SpiderFoot | T1590, T1593 / CM-8, RA-5, SC-7 |
+| 06 | [Public exposure assessment and executive report](06-external-exposure-assessment/) | Executive risk communication | Gitleaks, RDAP, Wayback Machine | T1589.001, T1552.001 / IA-5, RA-5, AC-22 |
 | 07 | [ARP cache poisoning and cleartext HTTP capture](07-arp-poisoning-mitm/) | Layer 2 MITM, detection | Bettercap, Wireshark | T1557.002, T1040 / SC-7, SC-8, SI-4 |
 | 08 | [Online password guessing with bonus](08-online-brute-force-resilience/) | Authentication controls | Hydra, Hashcat | T1110.001 to .003 / AC-7, IA-5, AU-6 |
 | 09 | [WPA2-PSK handshake analysis](09-wpa-psk-handshake-decrypt/) | Wireless passphrase strength, WPA3, 802.1X | Wireshark, aircrack-ng | T1110.002, T1040 / IA-5, SC-13, AC-18 |

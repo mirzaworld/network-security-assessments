@@ -1,4 +1,4 @@
-# Real-World Reconnaissance Part I: Passive OSINT, Scope and Domain Enumeration
+# Passive OSINT Reconnaissance: Scope and Domain Enumeration
 > Defined a passive-only reconnaissance scope for a consumer health-wearable company (Org-A), mapped its public domain and service footprint, and reconciled two subdomain datasets into 179 distinct names, without touching its systems.
 
 | | |
@@ -9,11 +9,11 @@
 | **Frameworks** | MITRE ATT&CK T1590, T1591, T1593, T1596; NIST SP 800-53 CM-8, RA-5, SC-7, SC-20 |
 
 ## Objective
-Produce a topic and scope statement for a real-world reconnaissance exercise, then enumerate the organisation's publicly discoverable domains and subdomains using passive methods only. The defensive goal is to show how much of an organisation's external inventory is visible before any active testing takes place.
+Set a written scope for passive reconnaissance of a real organisation, then enumerate the organisation's publicly discoverable domains and subdomains using passive methods only. The defensive goal is to show how much of an organisation's external inventory is visible before any active testing takes place.
 
 ## Lab setup
 - **Scope rule:** pre-existing public records, archived copies and local analysis only. No port scanning, vulnerability scanning, exploitation, new archive captures or interaction with the organisation's systems.
-- **Method set (topic proposal):** SpiderFoot (DNS and certificate-transparency relationships), search-operator queries, GitHub metadata, FCC equipment filings, LinkedIn, Wayback Machine captures.
+- **Method set (scope statement):** SpiderFoot (DNS and certificate-transparency relationships), search-operator queries, GitHub metadata, FCC equipment filings, LinkedIn, Wayback Machine captures.
 - **Enumeration:** Assetfinder on each root domain, then Amass in passive mode on both roots. A repeat Amass run about 77 minutes later was compared with Amass Track.
 
 ## Observations

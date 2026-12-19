@@ -1,4 +1,4 @@
-# Public Exposure Assessment and Executive Report (Part II)
+# Public Exposure Assessment and Executive Report
 > Ran a ten-source passive exposure review of a consumer health-wearable company (Org-A), ranked the exposures for an executive audience, and mapped each to an owner-level action on a 14/30/90-day plan. Public sources showed no compromise of the company's own systems.
 
 | | |
