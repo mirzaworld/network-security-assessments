@@ -22,7 +22,7 @@ Fifteen lab write-ups that show how each attack looked from the defender's side:
 | 07 | [ARP cache poisoning and cleartext HTTP capture](07-arp-poisoning-mitm/) | Layer 2 MITM, detection | Bettercap, Wireshark | T1557.002, T1040 / SC-7, SC-8, SI-4 |
 | 08 | [Online password guessing with bonus](08-online-brute-force-resilience/) | Authentication controls | Hydra, Hashcat | T1110.001 to .003 / AC-7, IA-5, AU-6 |
 | 09 | [WPA2-PSK handshake analysis](09-wpa-psk-handshake-decrypt/) | Wireless passphrase strength, WPA3, 802.1X | Wireshark, aircrack-ng | T1110.002, T1040 / IA-5, SC-13, AC-18 |
-| 10 | [Local DoS through SQLite write-lock contention](10-dos-gitea-sqlite-contention/) | Availability, database concurrency | Gitea, SQLite | T1499 / SC-5, SI-4, CP-10 |
+| 10 | [Local DoS through SQLite write-lock contention](10-dos-gitea-sqlite-contention/) 🏅 ranked 3rd in cohort | Availability, database concurrency | Gitea, SQLite | T1499 / SC-5, SI-4, CP-10 |
 | 11 | [Availability test on a BLE smart lock](11-dos-iot-smart-lock-experiment/) | IoT availability, fail-safe design | BlueZ, nRF Connect | T1499 / SC-5, SI-2, CM-8 |
 | 12 | [Firewall rules lab: IPFire ingress and egress](12-firewall-policy-engineering/) | Boundary protection, egress control | IPFire | SC-7, SC-7(5), AC-4, CM-7 |
 | 13 | [Network segmentation and zoning](13-network-segmentation-zoning/) | Zone design, reachability validation | nmap, tcpdump | SC-7, AC-4, SC-32, CM-7 |
