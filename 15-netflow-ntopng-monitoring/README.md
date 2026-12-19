@@ -11,7 +11,7 @@
 ## Objective
 Practise flow-based monitoring: choose the right interface, read severity and score, triage critical flows into intent categories using host logs as evidence, and show how exposure changes the alert population.
 
-## Lab setup
+## Test setup
 - One Debian 13 VM with key-only SSH, FTP, nginx, Samba, and the ntopng web UI on port 5000 (HTTPS disabled).
 - ntopng monitored the public interface and "any". The interface selector was set to the public NIC in every capture.
 - The security group allowed all TCP and UDP from 0.0.0.0/0. That is deliberately unsafe, so ntopng would record real scanning. It is not a recommended configuration.
@@ -32,7 +32,7 @@ Practise flow-based monitoring: choose the right interface, read severity and sc
 | 139 | NetBIOS | 10 |
 | 443 | HTTPS (nothing listening) | 3 |
 
-Malicious Fingerprint accounted for 371 of the 451 alerts, and 111 of the 144 sources raised it. Two entries were the lab's own scans and were discounted.
+Malicious Fingerprint accounted for 371 of the 451 alerts, and 111 of the 144 sources raised it. Two entries were the test's own scans and were discounted.
 
 4. **Score is not intent.** The highest-scoring flow of the day (score 420) was a bare HTTP request with no User-Agent from a non-profit internet-measurement scanner. RDAP identified the network owner, and the address is on a community blocklist. ntopng's signals looked like an attack tool; ownership and request content separated it from one.
 5. **Three critical flows, three intents.**
@@ -58,7 +58,7 @@ Malicious Fingerprint accounted for 371 of the 451 alerts, and 111 of the 144 so
 
 ## Framework mapping
 
-| MITRE ATT&CK | NIST SP 800-53 | Where it shows in the lab |
+| MITRE ATT&CK | NIST SP 800-53 | Where it shows in the test |
 |---|---|---|
 | T1110 Brute Force | SI-4, AU-6 | SSH root and invalid-user attempts (Observations 2 and 5) |
 | T1190 Exploit Public-Facing Application | SI-4, SC-7 | Tomcat manager probe against nginx (Observation 5) |

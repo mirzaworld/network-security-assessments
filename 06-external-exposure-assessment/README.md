@@ -4,14 +4,14 @@
 | | |
 |---|---|
 | **Domain** | Network security: external exposure assessment, executive risk communication |
-| **Environment** | Kali Linux lab VM with Firefox; public web, web-archive, registry, regulatory, code-hosting and app-store sources only; no contact with company systems |
+| **Environment** | Kali Linux VM with Firefox; public web, web-archive, registry, regulatory, code-hosting and app-store sources only; no contact with company systems |
 | **Tools** | SpiderFoot, search-operator queries, Gitleaks (GitHub history), FCC Equipment Authorization Search, LinkedIn, Wayback Machine, ICANN RDAP, Hudson Rock, Have I Been Pwned, Shodan (free lookup), Apple App Store lookup |
 | **Frameworks** | MITRE ATT&CK T1589.001, T1552.001, T1078, T1566, T1596.005, T1593, T1591; NIST SP 800-53 IA-2, IA-5, AC-22, CM-5, SA-9, AT-2, RA-5 |
 
 ## Objective
 Turn passive, public-source evidence into an executive decision document: what an outsider can establish, which exposures matter most to members and the business, and which owner should act by when. The emphasis is on the controls that remove each exposure.
 
-## Lab setup
+## Test setup
 - Ten passive tools, each covering a different category of public information, plus extra tools to cross-check results. Coverage spans about 30 years of records.
 - Method rule, as the report states it: every lookup read records held by third parties, and nothing was sent to the company's systems. Archived pages were read on the archive site only.
 
@@ -41,7 +41,7 @@ Prioritised to match the report's plan:
 - **Next 90 days:** offer passkeys or two-step sign-in to members and require it for staff (IA-2). Make reset links single-use, short-lived and free of personal data. Move staff-only help-centre articles behind sign-in (AC-22). Review outside providers that use the company's name each year (SA-9).
 
 ## Framework mapping
-| ATT&CK | NIST SP 800-53 | Where it shows in the lab |
+| ATT&CK | NIST SP 800-53 | Where it shows in the test |
 |---|---|---|
 | T1589.001 (credentials) | IA-5 | Infostealer-log exposure of customer logins |
 | T1078 (valid accounts) | IA-2, IA-5 | Reuse risk for captured logins; staff sign-in host |

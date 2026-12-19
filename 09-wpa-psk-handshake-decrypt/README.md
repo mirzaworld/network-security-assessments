@@ -5,13 +5,13 @@
 |---|---|
 | **Domain** | Wireless network security (802.11 WPA2-PSK), traffic analysis |
 | **Environment** | Isolated, offline analysis on a Kali Linux VM using a supplied capture of a WPA2-PSK network; no live network was attacked |
-| **Tools** | Wireshark (802.11, EAPOL and decryption analysis), aircrack-ng (offline passphrase verification, as named in the lab report) |
+| **Tools** | Wireshark (802.11, EAPOL and decryption analysis), aircrack-ng (offline passphrase verification, as named in the report) |
 | **Frameworks** | MITRE ATT&CK T1110.002, T1040; NIST SP 800-53 Rev. 5 AC-18, IA-5, SC-13, SI-4 |
 
 ## Objective
-Understand what a passive observer can learn from a WPA2-PSK network, how exposed the passphrase is to offline guessing, and which controls remove that exposure. The lab was analysis-only. The passphrase, derived key and capture file are withheld.
+Understand what a passive observer can learn from a WPA2-PSK network, how exposed the passphrase is to offline guessing, and which controls remove that exposure. The test was analysis-only. The passphrase, derived key and capture file are withheld.
 
-## Lab setup
+## Test setup
 - **Input:** a supplied capture containing beacon frames and a complete four-way handshake for one WPA2-PSK network, plus a PMKID.
 - **Analysis host:** Kali Linux VM with Wireshark for frame-level review and aircrack-ng for offline verification.
 - **Wordlist:** a public common-word list of about 14.3 million entries.
@@ -49,7 +49,7 @@ WPA2-PSK handshake capture by a passive observer leaves no trace on the air. Det
 7. **Encrypt above the link layer.** TLS on every application protects data from anyone who recovers the Wi-Fi key.
 
 ## Framework mapping
-| MITRE ATT&CK | NIST SP 800-53 Rev. 5 | Where it shows in the lab |
+| MITRE ATT&CK | NIST SP 800-53 Rev. 5 | Where it shows in the test |
 |---|---|---|
 | T1110.002 Password Cracking (offline) | IA-5 (passphrase strength), SC-13 (approved cryptography, WPA3-SAE) | Dictionary-word passphrase recovered offline from the handshake |
 | T1040 Network Sniffing | AC-18 (wireless access), SC-8 (transmission protection), SI-4 (monitoring) | Passive capture of beacon and EAPOL frames; decryption of protected traffic |
@@ -64,8 +64,8 @@ WPA2-PSK handshake capture by a passive observer leaves no trace on the air. Det
 802.11 frame analysis, WPA2-PSK handshake analysis, offline passphrase risk assessment, Wireshark EAPOL and decryption review, WPA3-SAE and 802.1X design, PMF and WIDS/WIPS control design, wireless segmentation, NIST SP 800-53 and MITRE ATT&CK mapping.
 
 ## Artifacts
-- `README.md`: this lab report.
+- `README.md`: this report.
 - `assets/wpa-beacon-ssid-field.png`: Figure 1. Beacon frame, SSID parameter set (cropped to the SSID tag; the BSSID pane is removed).
 - `assets/wpa-eapol-four-way-handshake.png`: Figure 2. Four EAPOL key messages of one exchange (cropped to the packet list; the operator's terminal is removed).
 - `assets/wpa-packet99-decrypted-dhcp.png`: Figure 3. Packet list showing the DHCP exchange that became readable after decryption (cropped to the packet list).
-- Not shipped: the capture input, the wordlist, the recovered passphrase and key material, the verification outputs, and the other lab screenshots, which show the passphrase or key or the operator's account and host name.
+- Not shipped: the capture input, the wordlist, the recovered passphrase and key material, the verification outputs, and the other screenshots, which show the passphrase or key or the operator's account and host name.

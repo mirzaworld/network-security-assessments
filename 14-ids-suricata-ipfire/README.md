@@ -11,7 +11,7 @@
 ## Objective
 Show that each signature fires on its trigger and stays silent on a control, and document what it cannot see. Then test evasion variants and move one rule to prevention.
 
-## Lab setup
+## Test setup
 - IPFire between GREEN (internal Kali client) and RED, with IPS enabled on both interfaces. A free ruleset provider unlocked the IPS settings, but no vendor categories were enabled, so every alert came from local rules.
 - Test targets were a public vulnerable web application and a public HTTP test service. The configs show them as example.com placeholders.
 - Each reload was checked in the IPS system log ("0 rules failed"), and `fast.log` was tailed during every test.
@@ -20,7 +20,7 @@ Show that each signature fires on its trigger and stays silent on a control, and
 
 | SID | Detects | Logic | Result |
 |---|---|---|---|
-| 1000001 | ICMP echo with a lab marker | `itype:8` plus content | 3 alerts for 3 requests; 6 without `itype` (requests and replies) |
+| 1000001 | ICMP echo with a test marker | `itype:8` plus content | 3 alerts for 3 requests; 6 without `itype` (requests and replies) |
 | 1000002 | DNS query for a watched domain | `dns.query`, dot-prefixed, end-anchored | Fired on the watched name; silent on control and look-alike |
 | 1000003 | Host header for a watched domain | `http.host`, end-anchored | Fired; one page load gave 7 alerts (no threshold). Commented out afterwards |
 | 1000004, 1000005 | Scanner User-Agent (sqlmap, Nikto) | `http.user_agent`, `nocase` | Fired on the tool UAs; curl's UA silent |
@@ -45,7 +45,7 @@ Show that each signature fires on its trigger and stays silent on a control, and
 - E4, URL-encoded form body: missed, because the body buffer is not normalised.
 - E5, alternate XSS vector with no script tag: missed, because the signature matches one payload, not the class.
 
-**Detect to prevent.** Rule 1000006 was copied as a drop rule (SID 1000015). The malicious request timed out at the client, and `fast.log` recorded a `[Drop]` for the SID. A control request still returned normally. The drop rule was then removed and the alert rule restored, so the lab ended in detect mode.
+**Detect to prevent.** Rule 1000006 was copied as a drop rule (SID 1000015). The malicious request timed out at the client, and `fast.log` recorded a `[Drop]` for the SID. A control request still returned normally. The drop rule was then removed and the alert rule restored, so the test ended in detect mode.
 
 ## Detection
 - Verify every reload: "rules failed" must read 0.
@@ -61,7 +61,7 @@ Show that each signature fires on its trigger and stays silent on a control, and
 
 ## Framework mapping
 
-| MITRE ATT&CK | NIST SP 800-53 | Where it shows in the lab |
+| MITRE ATT&CK | NIST SP 800-53 | Where it shows in the test |
 |---|---|---|
 | T1190 Exploit Public-Facing Application | SI-4, SI-3 | SQLi, XSS and traversal rules (1000006, 1000009, 1000011) |
 | T1110.001 Password Guessing | SI-4, AU-6 | Brute-force threshold rule 1000012 |

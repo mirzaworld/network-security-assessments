@@ -4,14 +4,14 @@
 | | |
 |---|---|
 | **Domain** | Network security: passive reconnaissance, attack-surface management |
-| **Environment** | Isolated Linux lab VM running the SpiderFoot v4.0.0 web UI; public DNS resolver override |
+| **Environment** | Isolated Linux VM running the SpiderFoot v4.0.0 web UI; public DNS resolver override |
 | **Tools** | SpiderFoot (passive use case, certificate-transparency and DNS modules), manual certificate-transparency query |
 | **Frameworks** | MITRE ATT&CK T1596, T1590, T1589, T1593; NIST SP 800-53 CM-8, SC-20, AC-3, AT-2, RA-5 |
 
 ## Objective
 Measure what a purely passive collection reveals about one organisation: domains, certificates, DNS and mail records, cloud-storage references and staff email addresses. The defensive question is which of these exposures the organisation should reduce before an adversary assembles the same picture.
 
-## Lab setup
+## Test setup
 - Three scans, all passive. No port scanning, no login attempts, no requests to the organisation's hosts.
 - **Scan 1 (domain, restricted):** certificate-transparency and DNS-resolver modules only, concurrency capped at 10, certificate fetching disabled to limit load on the aggregator. It returned no co-hosted or affiliate domains. A repeat run gave the same result, because the aggregator returned a 502 and its response could not be parsed.
 - **Scan 2 (domain, full passive use case):** the main collection. Completed successfully.
@@ -49,7 +49,7 @@ Passive reconnaissance queries third-party sources, so the target sees nothing d
 - Maintain a reconciled asset inventory across DNS, certificate, and cloud-account data (CM-8).
 
 ## Framework mapping
-| ATT&CK | NIST SP 800-53 | Where it shows in the lab |
+| ATT&CK | NIST SP 800-53 | Where it shows in the test |
 |---|---|---|
 | T1596.001 (DNS), T1596.003 (digital certificates) | SC-20, CM-8 | Scan 2 DNS and certificate-transparency results |
 | T1590.002 (DNS), T1590.005 (IP addresses) | CM-8 | Apex and CDN-proxied address inventory |

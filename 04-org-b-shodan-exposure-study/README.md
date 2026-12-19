@@ -11,7 +11,7 @@
 ## Objective
 Measure how much of an institution's public footprint, and of common exposure classes, can be found by passive internet-scan search. Produce the evidence trail a defender needs to reduce exposure, and show why version and banner matches must be audited before they are reported.
 
-## Lab setup
+## Test setup
 - **Passive only.** All data came from Shodan's indexed observations: service banners, HTTP headers and structured FTP fields. Shodan's main view covers roughly the latest 30 days, so every finding is historical.
 - **Boundaries.** No login attempts, no exploitation and no direct probing of third-party systems. A self-hosted control host from the exercise is excluded. No IP addresses, hostnames, banners, screenshots or raw results are reproduced; the institution is anonymised as Org-B.
 

@@ -4,14 +4,14 @@
 | | |
 |---|---|
 | **Domain** | Network security: passive OSINT, attack-surface discovery |
-| **Environment** | Kali Linux lab VM; public sources and passive DNS datasets only; no traffic to target systems |
+| **Environment** | Kali Linux VM; public sources and passive DNS datasets only; no traffic to target systems |
 | **Tools** | SpiderFoot, search-operator queries, GitHub CLI, FCC Equipment Authorization Search, LinkedIn, Wayback Machine, Assetfinder, OWASP Amass v3.23.3 (passive mode) |
 | **Frameworks** | MITRE ATT&CK T1590, T1591, T1593, T1596; NIST SP 800-53 CM-8, RA-5, SC-7, SC-20 |
 
 ## Objective
 Set a written scope for passive reconnaissance of a real organisation, then enumerate the organisation's publicly discoverable domains and subdomains using passive methods only. The defensive goal is to show how much of an organisation's external inventory is visible before any active testing takes place.
 
-## Lab setup
+## Test setup
 - **Scope rule:** pre-existing public records, archived copies and local analysis only. No port scanning, vulnerability scanning, exploitation, new archive captures or interaction with the organisation's systems.
 - **Method set (scope statement):** SpiderFoot (DNS and certificate-transparency relationships), search-operator queries, GitHub metadata, FCC equipment filings, LinkedIn, Wayback Machine captures.
 - **Enumeration:** Assetfinder on each root domain, then Amass in passive mode on both roots. A repeat Amass run about 77 minutes later was compared with Amass Track.
@@ -44,7 +44,7 @@ A passive exercise leaves no trace on the target's systems. The useful defensive
 - Keep a registry of acceptable public names, so new records are reviewed rather than discovered (RA-5).
 
 ## Framework mapping
-| ATT&CK | NIST SP 800-53 | Where it shows in the lab |
+| ATT&CK | NIST SP 800-53 | Where it shows in the test |
 |---|---|---|
 | T1590.001 (domain properties), T1590.002 (DNS) | CM-8 | Root-domain and DNS inventory, ownership evidence |
 | T1596.001 (passive DNS), T1596.003 (digital certificates) | SC-20 | SpiderFoot and Amass results, 28 certificate events |
@@ -52,7 +52,7 @@ A passive exercise leaves no trace on the target's systems. The useful defensive
 | T1591 (gather victim organisation information) | CM-8 | Corporate profile, public device filings, job postings |
 
 ## Lessons learned
-1. **Scope must be stated once and enforced everywhere.** The scope statement excluded the second-country domain from technical collection, but the Task 6 enumeration included it passively (two roots and seven subdomains). I would fix the scope in a single document and reference it in every deliverable.
+1. **Scope must be stated once and enforced everywhere.** The scope statement excluded the second-country domain from technical collection, but the later subdomain enumeration included it passively (two roots and seven subdomains). I would fix the scope in a single document and reference it in every deliverable.
 2. **No single tool is complete.** Each dataset contributed names the other lacked, so reconciliation was necessary before any count was meaningful.
 3. **Check that enumeration actually resolved.** An earlier Amass run returned only the roots because external DNS lookups failed. It was excluded, and the lesson is to validate output before comparing it.
 4. **Report counts and categories, not lists.** A defender gains most of the value from the categories. Publishing names would add risk without adding insight.

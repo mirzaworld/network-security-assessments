@@ -11,7 +11,7 @@
 ## Objective
 Test whether abnormal BLE traffic from a second client affects the availability of a consumer smart lock's mobile unlock function, whether the lock fails safe, and whether service returns without intervention. The test was about availability, not bypassing the lock. No unlock was attempted outside the legitimate app.
 
-## Lab setup
+## Test setup
 - **Target:** one consumer smart lock on a non-essential door, owned by the author. The device's make and model are withheld.
 - **Legitimate client:** the vendor's smartphone app, used for the baseline and the recovery check.
 - **Test client:** a Kali Linux VM with a USB Bluetooth adapter passed through, within radio range of the lock.
@@ -46,10 +46,10 @@ Key observations:
 6. **Vendor due diligence.** Assess pairing model, disclosure process and update policy before deployment (SA-4). For fleet use, follow the IoT baseline in NIST SP 800-213 and NIST IR 8259.
 
 ## Framework mapping
-| MITRE ATT&CK | NIST SP 800-53 Rev. 5 | Lab observation |
+| MITRE ATT&CK | NIST SP 800-53 Rev. 5 | Observation |
 |---|---|---|
 | T1499 Endpoint Denial of Service | SC-5 (denial-of-service protection), SI-4 (monitoring) | Unlock stalled under sustained GATT write traffic; the link dropped |
-| No direct technique (supporting) | SI-2 (flaw remediation), CM-8 (component inventory) | Firmware version and vendor update path were not verified in the lab |
+| No direct technique (supporting) | SI-2 (flaw remediation), CM-8 (component inventory) | Firmware version and vendor update path were not verified in the test |
 | No direct technique (supporting) | CP-2, CP-10 (contingency and recovery) | Lock stayed locked and recovered without reset; manual override is the continuity path |
 
 ## Lessons learned
@@ -62,5 +62,5 @@ Key observations:
 IoT and BLE security assessment, GATT profile analysis, availability testing, fail-secure design, manual-override and contingency planning, IoT network segmentation, firmware lifecycle management, vendor due diligence, NIST SP 800-53 and SP 800-213 mapping, MITRE ATT&CK mapping, evidence-limited reporting.
 
 ## Artifacts
-- `README.md`: this lab report.
+- `README.md`: this report.
 - No code, media or assets are included. The stress-test script is excluded. The report's screenshots and recordings are embedded in the source PDF and cannot be extracted with the tools available, so no figures are shipped.

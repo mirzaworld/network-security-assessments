@@ -4,14 +4,14 @@
 | | |
 |---|---|
 | **Domain** | Network security: Layer 2 (ARP), traffic analysis, MITM detection |
-| **Environment** | Two macOS laptops on one private, phone-hosted Wi-Fi hotspot (RFC1918 172.20.10.0/28), isolated authorised lab; target limited to the victim host |
-| **Tools** | Bettercap (ARP-spoofing module, as named in the lab report), Wireshark, `arp` table inspection |
+| **Environment** | Two macOS laptops on one private, phone-hosted Wi-Fi hotspot (RFC1918 172.20.10.0/28), isolated authorised test network; target limited to the victim host |
+| **Tools** | Bettercap (ARP-spoofing module, as named in the report), Wireshark, `arp` table inspection |
 | **Frameworks** | MITRE ATT&CK T1557.002, T1040; NIST SP 800-53 Rev. 5 SC-7, SC-8, SI-4 |
 
 ## Objective
-Show how ARP cache poisoning lets an on-path host observe a victim's HTTP traffic, verify that the victim keeps working connectivity during the attack (so the user does not notice), and document what a defender can see and block. The lab was scoped to a single authorised victim; no network-wide action was taken.
+Show how ARP cache poisoning lets an on-path host observe a victim's HTTP traffic, verify that the victim keeps working connectivity during the attack (so the user does not notice), and document what a defender can see and block. The test was scoped to a single authorised victim; no network-wide action was taken.
 
-## Lab setup
+## Test setup
 - **Attacker host:** macOS laptop on the hotspot, Wi-Fi interface capturing traffic in Wireshark.
 - **Victim host:** second macOS laptop on the same hotspot, used as the authorised target.
 - **Gateway:** the hotspot itself at 172.20.10.1.
@@ -36,8 +36,8 @@ Key evidence points:
 Figures: the before/during ARP-table screenshots and the Wireshark packet screenshot are withheld. Terminal prompts show the operator's account and host name, and the packet view shows the form's personal data. The sanitised capture and the table above carry the same evidence.
 
 ## Detection
-Recommended monitoring, as a defender would deploy it. The lab itself used Wireshark and manual ARP-table checks.
-- **Gateway binding change:** alert when the MAC bound to the gateway IP changes. arpwatch raises a "changed ethernet address" event for exactly this case. Observed in the lab as the 172.20.10.1 entry changing from the hotspot MAC to the attacker MAC.
+Recommended monitoring, as a defender would deploy it. The test itself used Wireshark and manual ARP-table checks.
+- **Gateway binding change:** alert when the MAC bound to the gateway IP changes. arpwatch raises a "changed ethernet address" event for exactly this case. Observed in the test as the 172.20.10.1 entry changing from the hotspot MAC to the attacker MAC.
 - **Packet-level triage:** in Wireshark, the `arp.duplicate-address-detected` filter and a count of unsolicited ARP replies per source MAC expose the attack traffic quickly. The 319 ARP frames in the capture are the signature to baseline against.
 - **Cleartext credential exposure:** a network sensor flagging `application/x-www-form-urlencoded` POSTs with password or personal-data fields to plain HTTP surfaces the same leak in production.
 - **Switch-side logs:** DHCP-snooping and DAI violation counters on managed switches (see Mitigation) turn this into a logged, attributable event.
@@ -45,13 +45,13 @@ Recommended monitoring, as a defender would deploy it. The lab itself used Wires
 ## Mitigation and hardening
 1. **Dynamic ARP Inspection with DHCP snooping** on access switches. ARP replies that do not match the snooping binding table are dropped and logged. This is the control that stops the attack at the port.
 2. **Static ARP entries** for critical gateways and servers on hosts where DAI is unavailable. Useful for small, fixed segments; hard to maintain at scale.
-3. **Client isolation (AP isolation or private VLANs)** on Wi-Fi and hotspot-style networks, so hosts cannot reach each other at Layer 2. The hotspot in this lab offered no isolation.
+3. **Client isolation (AP isolation or private VLANs)** on Wi-Fi and hotspot-style networks, so hosts cannot reach each other at Layer 2. The hotspot in this test offered no isolation.
 4. **Enforce HTTPS with HSTS** on every site that accepts form data. The HTTPS form was unreadable in the capture, which is the cleanest observed mitigation.
 5. **IPv6 hygiene:** RA Guard and ND inspection, or disable unused IPv6 on segments. The IPv6-first path showed that an IPv4-only defence leaves a gap.
 6. **Keep host firewalls enabled.** The temporary firewall change needed for the test should be reverted and logged.
 
 ## Framework mapping
-| MITRE ATT&CK | NIST SP 800-53 Rev. 5 | Where it shows in the lab |
+| MITRE ATT&CK | NIST SP 800-53 Rev. 5 | Where it shows in the test |
 |---|---|---|
 | T1557.002 ARP Cache Poisoning (under T1557 Adversary-in-the-Middle) | SC-7 (boundary and segment protection), SI-4 (monitoring) | Victim's gateway ARP entry changed from hotspot MAC to attacker MAC; connectivity preserved |
 | T1040 Network Sniffing | SC-8 (transmission confidentiality and integrity), SC-8(1) (cryptographic protection) | Form field values readable in the HTTP capture; HTTPS capture unreadable |
@@ -66,5 +66,5 @@ Recommended monitoring, as a defender would deploy it. The lab itself used Wires
 ARP spoofing analysis, Layer 2 MITM detection, Wireshark protocol analysis, cleartext-credential exposure review, DAI and DHCP snooping, static ARP, client isolation, network segmentation, HTTPS/HSTS enforcement, MITRE ATT&CK mapping, NIST SP 800-53 mapping, technical write-up.
 
 ## Artifacts
-- `README.md`: this lab report.
-- `captures/arp-poisoning-http-form-sanitised.pcap`: the 343-packet capture from the lab (31 KB). Sanitised: form field values replaced with `[REDACTED]`, the public service address and Host header replaced with documentation values, device MACs replaced with placeholders. Checksums were recomputed, and packet count and lengths are unchanged.
+- `README.md`: this report.
+- `captures/arp-poisoning-http-form-sanitised.pcap`: the 343-packet capture from the test (31 KB). Sanitised: form field values replaced with `[REDACTED]`, the public service address and Host header replaced with documentation values, device MACs replaced with placeholders. Checksums were recomputed, and packet count and lengths are unchanged.

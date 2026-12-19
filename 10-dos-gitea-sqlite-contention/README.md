@@ -1,7 +1,6 @@
 # Local Denial of Service Through SQLite Write-Lock Contention (Self-Hosted Gitea)
 > A local process holding a write transaction on a self-hosted Gitea database denied normal write operations and some authenticated pages for about 20 seconds per request, while the homepage stayed up. The report documents the failure mode, the limits of the evidence, and the monitoring that would have caught it.
 
-> **Recognition:** ranked third among the denial-of-service studies submitted by a graduate cybersecurity cohort (December 2026).
 
 | | |
 |---|---|
@@ -13,7 +12,7 @@
 ## Objective
 Demonstrate a local availability failure in a single-writer database backend, measure its effect on user-facing operations, and define the detection and hardening that a service owner needs. The test used only a loopback instance on a machine owned by the author. The attacker prerequisite was local access to the database file. No flooding, remote exploitation or third-party system was involved.
 
-## Lab setup
+## Test setup
 - **Application:** Gitea 28.4.0 (commit recorded in the report), listening on 127.0.0.1 only, with a test repository and issue workflow.
 - **Database:** one SQLite file, shared by the web application and a second local process, in rollback-journal mode.
 - **Monitoring:** a probe script recording TCP reachability, HTTP status and latency for the homepage and a repository page at about two-second intervals, plus server-log review.
@@ -51,7 +50,7 @@ Key observations:
 7. **Capacity and resource planning.** Size the write path for peak concurrency and set request timeouts at the reverse proxy so clients get a fast failure, not a 20-second hang (SC-5).
 
 ## Framework mapping
-| MITRE ATT&CK | NIST SP 800-53 Rev. 5 | Where it shows in the lab |
+| MITRE ATT&CK | NIST SP 800-53 Rev. 5 | Where it shows in the test |
 |---|---|---|
 | T1499 Endpoint Denial of Service | SC-5 (denial-of-service protection), AC-6 (least privilege on the database file) | Write-lock hold by a local process caused 500 responses and 20-second waits on write paths |
 | Detection gap (supporting) | SI-4 (system monitoring) | Listener and homepage checks stayed green while authenticated operations failed |
@@ -67,5 +66,5 @@ Key observations:
 Availability testing, denial-of-service analysis, SQLite concurrency and locking, web-application failure analysis, synthetic monitoring design, log-based alerting, database hardening, backup and integrity verification, MITRE ATT&CK and NIST SP 800-53 mapping, evidence-limit reporting.
 
 ## Artifacts
-- `README.md`: this lab report.
+- `README.md`: this report.
 - No assets or code are included. The lock-holder and monitoring scripts, the embedded archives and the screenshots are excluded. The figures were in a folder outside this project's source set, so none could be cleared and shipped.

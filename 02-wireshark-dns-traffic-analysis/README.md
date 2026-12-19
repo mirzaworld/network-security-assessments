@@ -11,7 +11,7 @@
 ## Objective
 Use a short, real capture to practise baselining: list every DNS name, TLS version and plaintext HTTP request, classify each one, and decide what a defender would alert on, allow or ignore. The write-up names categories, not individual browsing destinations.
 
-## Lab setup
+## Test setup
 - One laptop capture taken during class on a campus-connected workstation. The file is not included because it holds device traffic and browsing destinations.
 - Display filters isolated DNS queries, TLS handshakes and HTTP requests. Counts were re-checked against the raw file with a stdlib-only parser, and the two methods agreed.
 
@@ -46,7 +46,7 @@ Use a short, real capture to practise baselining: list every DNS name, TLS versi
 
 ## Framework mapping
 
-| MITRE ATT&CK | NIST SP 800-53 Rev. 5 | Where it shows in the lab |
+| MITRE ATT&CK | NIST SP 800-53 Rev. 5 | Where it shows in the test |
 |---|---|---|
 | T1071.004 Application Layer Protocol: DNS (detection concept; no technique observed) | SI-4, AU-12 | 58 DNS query packets and 29 names profiled; five out-of-baseline names triaged |
 | None (plaintext HTTP connectivity checks) | SC-8, SC-7 | 33 plaintext HTTP requests to three connectivity-check endpoints |

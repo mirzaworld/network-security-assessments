@@ -9,11 +9,11 @@
 | **Frameworks** | MITRE ATT&CK T1021.002, T1569.002, T1059.003, T1033; NIST SP 800-53 Rev. 5 SI-4, AU-6, AU-12, AC-4, AC-6, CM-7, SC-7 |
 
 ## Objective
-Triage one assigned Ethernet capture from a honeypot-style challenge set: what happened, which hosts were involved, which traffic is baseline noise, and what a defender should detect and block. Analysis stays at indicator level; no command lines or payloads are reproduced.
+Triage one Ethernet capture from a honeypot-style challenge set: what happened, which hosts were involved, which traffic is baseline noise, and what a defender should detect and block. Analysis stays at indicator level; no command lines or payloads are reproduced.
 
-## Lab setup
+## Test setup
 - Offline analysis only. The capture (pcapng, Ethernet, 1,415 packets over 115.2 s) was opened in Wireshark on an isolated Kali VM. Nothing was sent to the hosts it describes.
-- Four RFC 1918 lab hosts: `192.168.1.161` (initiator), `192.168.1.46` (Windows SMB target), `192.168.1.195` (domain and RPC services), `192.168.1.1` (7 packets: name service plus one unidentified UDP flow).
+- Four RFC 1918 hosts: `192.168.1.161` (initiator), `192.168.1.46` (Windows SMB target), `192.168.1.195` (domain and RPC services), `192.168.1.1` (7 packets: name service plus one unidentified UDP flow).
 - The capture file and challenge samples are not included in this repository.
 
 ## Observations
@@ -52,7 +52,7 @@ Triage one assigned Ethernet capture from a honeypot-style challenge set: what h
 
 ## Framework mapping
 
-| MITRE ATT&CK | NIST SP 800-53 Rev. 5 | Where it shows in the lab |
+| MITRE ATT&CK | NIST SP 800-53 Rev. 5 | Where it shows in the test |
 |---|---|---|
 | T1021.002 Remote Services: SMB/Windows Admin Shares | SC-7, AC-4 | SMB2 session from `.161` to `.46:445`, frames 86 to 89 |
 | T1569.002 System Services: Service Execution | CM-7, SI-4 | `svcctl` service control over SMB; RemComSvc names in frame 155 |

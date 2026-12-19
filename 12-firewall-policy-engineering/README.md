@@ -1,4 +1,4 @@
-# Firewall Rules Lab: IPFire Ingress and Egress Policy
+# Firewall Rules: IPFire Ingress and Egress Policy
 > Built and tested a GREEN/RED firewall policy on IPFire: default-deny forwarding, targeted egress rules, a host-group block, one source-restricted inbound forward, and a DHCP pool-exhaustion test that showed how an availability attack appears in the logs.
 
 | | |
@@ -9,19 +9,19 @@
 | **Frameworks** | NIST SP 800-53 SC-7, SC-7(5), AC-4, CM-7, SC-5, AU-6; MITRE ATT&CK T1498 (closest fit for DHCP exhaustion) |
 
 ## Objective
-Enforce a policy between an internal GREEN segment and an untrusted RED segment. Each rule was checked twice: a positive test (allowed traffic works) and a negative test (blocked traffic fails and is logged). Part 3 measured how a DHCP pool shortfall degrades a segment.
+Enforce a policy between an internal GREEN segment and an untrusted RED segment. Each rule was checked twice: a positive test (allowed traffic works) and a negative test (blocked traffic fails and is logged). A third test measured how a DHCP pool shortfall degrades a segment.
 
-## Lab setup
+## Test setup
 - GREEN 192.168.156.0/24 on an isolated VMware network, with internal Kali clients.
 - RED 172.20.10.4/28 on IPFire, DHCP from a phone hotspot (gateway 172.20.10.1). The external client (172.20.10.6) sits on the bridged outside network.
 - The IPFire management UI is reachable from GREEN only.
-- For the bonus test the GREEN DHCP pool was reduced to six addresses (192.168.156.30 to .35).
+- For a pool-exhaustion test the GREEN DHCP pool was reduced to six addresses (192.168.156.30 to .35).
 
 ## Observations
 1. **The boundary works for routed traffic only.** An external ping to an internal client failed with 100% loss. Internal clients still pinged each other, because same-subnet traffic never crosses IPFire. A boundary firewall does not segment a shared subnet.
 2. **Egress by port.** Outbound TCP 443 was allowed and TCP 80 was dropped. A plain HTTP request did not complete, while an HTTPS request to a university web server returned a response (Figure 6).
 3. **Default deny breaks DNS first.** With forwarding set to Blocked, name resolution failed. Explicit UDP and TCP 53 rules to an external resolver restored it, and the log confirmed the allowed flows.
-4. **Blocklist as one object.** The ten scanner addresses supplied for the lab were entered as host objects, grouped as "Shodan-Scanners", and blocked with one DROP rule (rule 8, Figure 24). Ten separate rules were not needed.
+4. **Blocklist as one object.** The ten scanner addresses in scope were entered as host objects, grouped as "Shodan-Scanners", and blocked with one DROP rule (rule 8, Figure 24). Ten separate rules were not needed.
 5. **One inbound forward, one source.** A non-standard RED port (223) forwards to internal SSH on port 22. Rule 9 (Figure 24) limits the source to the external client, so the service is reachable from one address only.
 6. **DHCP exhaustion.** The pool was reduced to six leases. A first attempt with dhcpstarv timed out and IPFire logged bad UDP checksums. Yersinia DISCOVER traffic and six virtual NICs then filled the pool. A seventh client received no IPv4 address, and the DHCP log showed repeated DHCPDISCOVER from its MAC with "no free leases" (Figures 31 and 35). After the test stopped, a client received 192.168.156.31 again (DHCPACK).
 
@@ -48,7 +48,7 @@ Enforce a policy between an internal GREEN segment and an untrusted RED segment.
 
 ## Framework mapping
 
-| MITRE ATT&CK | NIST SP 800-53 | Where it shows in the lab |
+| MITRE ATT&CK | NIST SP 800-53 | Where it shows in the test |
 |---|---|---|
 | n/a (policy control) | SC-7, SC-7(5) | Default-deny forwarding; explicit allows only (Figures 6, 13) |
 | n/a | AC-4 | Directional control of HTTP, HTTPS, ICMP and DNS (Figures 6, 13) |
@@ -63,7 +63,7 @@ Enforce a policy between an internal GREEN segment and an untrusted RED segment.
 - Availability attacks leave strong log signatures. Pool utilisation is a monitored metric, not an afterthought.
 
 ## Skills demonstrated
-Firewall policy design, default-deny rule sets, ingress and egress filtering, zone segmentation (GREEN/RED), port forwarding with source restriction, log-based verification, DHCP troubleshooting, VMware network design, lab documentation.
+Firewall policy design, default-deny rule sets, ingress and egress filtering, zone segmentation (GREEN/RED), port forwarding with source restriction, log-based verification, DHCP troubleshooting, VMware network design, test documentation.
 
 ## Artifacts
 - `README.md`: this write-up.
